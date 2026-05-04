@@ -1,0 +1,43 @@
+routes:
+  # MiMo V2.5-Pro — primary for all coding tasks
+  # Leverages 1M context window for full codebase analysis
+  - match:
+      model_prefix: "mimo"
+    provider: mimo
+    model: MiMo-V2.5-Pro
+    priority: 1
+
+  # MiMo Mini — cost-efficient for quick completions
+  - match:
+      model: "mimo-mini"
+    provider: mimo
+    model: MiMo-V2.5-Mini
+    priority: 1
+
+  # DeepSeek — secondary fallback
+  - match:
+      model_prefix: "deepseek"
+    provider: deepseek
+    model: deepseek-chat
+    priority: 2
+
+  # Default: everything routes to MiMo V2.5-Pro
+  - match:
+      default: true
+    provider: mimo
+    model: MiMo-V2.5-Pro
+
+# Provider priority for failover
+priority:
+  - mimo
+  - deepseek
+  - claude
+  - openai
+
+# Convenient model aliases
+aliases:
+  "gpt-4": "MiMo-V2.5-Pro"
+  "gpt-4o": "MiMo-V2.5-Pro"
+  "claude": "MiMo-V2.5-Pro"
+  "best": "MiMo-V2.5-Pro"
+  "fast": "MiMo-V2.5-Mini"
